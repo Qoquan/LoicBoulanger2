@@ -54,5 +54,31 @@ public class Bank
         {
             Console.WriteLine(account);
         }
+        
+        // --- 🔹 Méthode pour retourner le solde d’un compte ---
+        double GetBalance(string number)
+        {
+            if (Accounts.ContainsKey(number))
+            {
+                return Accounts[number].Balance;
+            }
+
+            Console.WriteLine($"Erreur : le compte n°{number} n'existe pas.");
+            return 0.0;
+        }
+
+        // --- 🔹 Méthode pour obtenir la somme totale des comptes d’une personne ---
+        double GetTotalBalance(Person owner)
+        {
+            double total = Accounts.Values
+                .Where(acc => acc.Owner == owner)
+                .Sum(acc => acc.Balance);
+
+            Console.WriteLine($"Somme totale des comptes de {owner.LastName} : {total:C}");
+            return total;
+        }
+
+        
+    
     }
 }
