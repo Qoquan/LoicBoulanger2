@@ -1,6 +1,6 @@
 ﻿namespace LoïcBoulanger2.Domain;
 
-public abstract class Account
+public  class Account
 {
     // --- Propriétés publiques ---
     public string Number { get; set; }               // Numéro de compte
