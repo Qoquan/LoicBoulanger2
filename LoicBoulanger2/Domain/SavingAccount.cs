@@ -1,10 +1,11 @@
 ﻿namespace LoïcBoulanger2.Domain;
 
-public class SavingAccount(string Number, double Balance, Person Owner) : Account 
+public class SavingAccount : Account
 {
-    // --- Propriétés publiques ---
-    
-    public DateTime DateLastWithdraw {get; set;} 
-    
-    
+    public DateTime DateLastWithdraw { get; set; }
+
+    public SavingAccount(string number, Person owner, double creditLine = 0)
+        : base(number, owner, creditLine)
+    {
+    }
 }

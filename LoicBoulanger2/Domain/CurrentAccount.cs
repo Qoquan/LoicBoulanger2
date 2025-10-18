@@ -1,18 +1,16 @@
 ﻿namespace LoïcBoulanger2.Domain;
 
-public class CurrentAccount(string Number, double Balance, Person Owner) : Account
-{ // --- Propriétés publiques ---
-    public double CreditLine { get; set; }           // Découvert autorisé
- 
+public class CurrentAccount : Account
+{
+    public double CreditLine { get; private set; }
 
-    // --- Constructeur ---
-   
-    CreditLine = creditLine; }
+    public CurrentAccount(string number, Person owner, double creditLine)
+        : base(number, owner, creditLine)
+    {
+        CreditLine = creditLine;
+    }
 
-    
-
-    // --- Méthode pour retirer de l'argent ---
-    public void overide Withdraw(double amount)
+    public override void Withdraw(double amount)
     {
         if (amount <= 0)
         {
@@ -22,11 +20,10 @@ public class CurrentAccount(string Number, double Balance, Person Owner) : Accou
 
         if (Balance - amount < -CreditLine)
         {
-               Console.WriteLine("Fonds insuffisants. Retrait refusé.");
+            Console.WriteLine("Fonds insuffisants (limite de découvert atteinte). Retrait refusé.");
             return;
         }
 
-        Balance -= amount;
-        Console.WriteLine($"Retrait de {amount:C} effectué. Nouveau solde : {Balance:C}");
+        base.Withdraw(amount); // Call only once, after checks
     }
 }

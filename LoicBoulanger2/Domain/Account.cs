@@ -1,6 +1,6 @@
 ﻿namespace LoïcBoulanger2.Domain;
 
-public class Account
+public abstract class Account
 {
     // --- Propriétés publiques ---
     public string Number { get; set; }               // Numéro de compte
@@ -30,7 +30,7 @@ public class Account
         Console.WriteLine($"Dépôt de {amount:C} effectué. Nouveau solde : {Balance:C}");
     }
     // --- Méthode pour retirer de l'argent ---
-    public void Withdraw(double amount)
+    public virtual void Withdraw(double amount)
     {
         if (amount <= 0)
         {
