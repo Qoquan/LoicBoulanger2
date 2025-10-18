@@ -8,4 +8,9 @@ public class SavingAccount : Account
         : base(number, owner, creditLine)
     {
     }
+    // Taux fixe de 4,5 %
+    protected override double CalculInterets()
+    {
+        return Balance * 0.045;
+    }
 }

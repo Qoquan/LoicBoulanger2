@@ -1,6 +1,6 @@
 ﻿namespace LoïcBoulanger2.Domain;
 
-public  class Account
+public abstract class Account
 {
     // --- Propriétés publiques ---
     public string Number { get; set; }               // Numéro de compte
@@ -46,5 +46,15 @@ public  class Account
 
         Balance -= amount;
         Console.WriteLine($"Retrait de {amount:C} effectué. Nouveau solde : {Balance:C}");
+    }
+
+    // ✅ Méthode abstraite protégée
+    protected abstract double CalculInterets();
+
+    public void ApplyInterests()
+    {
+        double interets = CalculInterets();
+        Balance += interets;
+        Console.WriteLine($"Intérêts de {interets:C} appliqués. Nouveau solde : {Balance:C}");
     }
 }

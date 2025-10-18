@@ -26,4 +26,9 @@ public class CurrentAccount : Account
 
         base.Withdraw(amount); // Call only once, after checks
     }
+    // Taux fixe de 4,5 %
+    protected override double CalculInterets()
+    {
+        return Balance * 0.045;
+    }
 }
